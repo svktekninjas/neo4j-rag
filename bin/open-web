@@ -1,0 +1,25 @@
+#!/bin/bash
+
+echo "Opening Web Interface"
+echo "===================="
+
+# Try to open in browser
+if command -v open &> /dev/null; then
+    open /Users/swaroop/neo4j/web/index.html
+    echo "✅ Web interface opened in browser"
+elif command -v xdg-open &> /dev/null; then
+    xdg-open /Users/swaroop/neo4j/web/index.html
+    echo "✅ Web interface opened in browser"
+else
+    echo "Please open the following file in your browser:"
+    echo "  /Users/swaroop/neo4j/web/index.html"
+fi
+
+# Also offer to start a web server
+echo ""
+read -p "Start a web server? (y/n): " start_server
+if [ "$start_server" = "y" ]; then
+    cd /Users/swaroop/neo4j/web
+    echo "Starting web server on http://localhost:8000"
+    python3 -m http.server 8000
+fi

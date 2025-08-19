@@ -1,0 +1,37 @@
+#!/bin/bash
+
+echo "Installing Neo4j Locally (without Docker)"
+echo "========================================="
+echo ""
+
+# Check if Homebrew is installed
+if ! command -v brew &> /dev/null; then
+    echo "❌ Homebrew is not installed."
+    echo "Install it from: https://brew.sh"
+    exit 1
+fi
+
+# Install Neo4j
+echo "Installing Neo4j via Homebrew..."
+brew install neo4j
+
+echo ""
+echo "Configuring Neo4j..."
+
+# Set password
+neo4j-admin dbms set-initial-password "Tek@1402Ppkwy"
+
+echo ""
+echo "✅ Neo4j installed locally!"
+echo ""
+echo "To start Neo4j:"
+echo "  neo4j start"
+echo ""
+echo "To stop Neo4j:"
+echo "  neo4j stop"
+echo ""
+echo "Access:"
+echo "  Browser: http://localhost:7474"
+echo "  Bolt: bolt://localhost:7687"
+echo "  Username: neo4j"
+echo "  Password: Tek@1402Ppkwy"

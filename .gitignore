@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Database files
+chroma_db/
+*.sqlite3
+*.db
+
+# Neo4j
+neo4j-local/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+temp/
+tmp/
+temp_repos/
+
+# API keys and secrets
+*.key
+*.pem
+secrets/
+
+# Cache
+.cache/
+*.cache
+
+# Test outputs
+test_results/
+coverage/
+.coverage
+htmlcov/
+
+# Node modules (if any)
+node_modules/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Personal notes
+notes.txt
+TODO.txt
+personal/Knowledge-Graph-for-RAG-using-Neo4j/

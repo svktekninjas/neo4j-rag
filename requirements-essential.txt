@@ -1,0 +1,18 @@
+# Essential dependencies only
+python-dotenv==1.0.1
+uvicorn[standard]==0.30.6
+fastapi==0.115.5
+pydantic==2.10.3
+neo4j==5.26.0
+openai==1.57.0
+langchain==0.3.12
+langchain-openai==0.2.11
+langchain-community==0.3.12
+chromadb==0.5.23
+beautifulsoup4==4.12.3
+requests==2.32.3
+aiohttp==3.11.10
+redis==5.2.1
+psutil==6.1.1
+numpy==1.26.4
+pandas==2.2.3

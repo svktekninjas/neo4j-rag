@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd /Users/swaroop/neo4j
+
+echo "Testing Neo4j Connection"
+echo "========================"
+
+# Activate virtual environment and test connection
+source venv/bin/activate
+python bin/test_neo4j_connection.py

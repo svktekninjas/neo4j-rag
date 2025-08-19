@@ -1,0 +1,68 @@
+#!/bin/bash
+
+# Simple service starter for reorganized structure
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_ROOT"
+
+echo "Starting Neo4j RAG Portal Services"
+echo "==================================="
+
+# Check virtual environment
+if [ ! -d "venv" ]; then
+    echo "Error: Virtual environment not found. Please run setup.sh first."
+    exit 1
+fi
+
+# Activate virtual environment
+source venv/bin/activate
+
+# Stop any existing services
+echo "Stopping any existing services..."
+pkill -f "python.*src/api/kb_api.py" 2>/dev/null
+pkill -f "python.*src/api/query_api.py" 2>/dev/null
+sleep 2
+
+# Start Knowledge Base API
+echo "Starting Knowledge Base API on port 5002..."
+nohup python src/api/kb_api.py > logs/kb_api.log 2>&1 &
+KB_PID=$!
+echo "KB API started with PID: $KB_PID"
+
+# Start Query API
+echo "Starting Query API on port 5001..."
+nohup python src/api/query_api.py > logs/query_api.log 2>&1 &
+QUERY_PID=$!
+echo "Query API started with PID: $QUERY_PID"
+
+# Wait for services to start
+echo "Waiting for services to start..."
+sleep 3
+
+# Check if services are running
+echo ""
+echo "Checking service status..."
+if lsof -i :5002 > /dev/null 2>&1; then
+    echo "✓ KB API is running on port 5002"
+else
+    echo "✗ KB API failed to start - check logs/kb_api.log"
+fi
+
+if lsof -i :5001 > /dev/null 2>&1; then
+    echo "✓ Query API is running on port 5001"
+else
+    echo "✗ Query API failed to start - check logs/query_api.log"
+fi
+
+echo ""
+echo "============================================"
+echo "Services started successfully!"
+echo "============================================"
+echo "Web Interface: http://localhost:8000"
+echo "  Open: web/index.html in your browser"
+echo ""
+echo "API Endpoints:"
+echo "  Query API: http://localhost:5001"
+echo "  Knowledge Base API: http://localhost:5002"
+echo ""
+echo "To stop services, run: bin/stop-services"
+echo "============================================"

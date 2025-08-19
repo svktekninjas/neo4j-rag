@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd /Users/swaroop/neo4j
+
+echo "Initializing Knowledge Base"
+echo "==========================="
+
+# Activate virtual environment and initialize KB
+source venv/bin/activate
+python bin/init_knowledge_base.py

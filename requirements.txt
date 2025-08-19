@@ -1,0 +1,59 @@
+# Core Dependencies
+python-dotenv==1.0.1
+uvicorn[standard]==0.30.6
+fastapi==0.115.5
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Neo4j and Graph RAG
+neo4j==5.26.0
+py2neo==2021.2.4
+
+# OpenAI and LangChain
+openai==1.57.0
+langchain==0.3.12
+langchain-openai==0.2.11
+langchain-community==0.3.12
+langchain-neo4j==0.2.0
+
+# Vector Store and Embeddings
+chromadb==0.5.23
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0.post1
+
+# Document Processing
+beautifulsoup4==4.12.3
+pypdf==5.1.0
+python-multipart==0.0.19
+nltk==3.9.1
+tiktoken==0.8.0
+
+# TruLens for Evaluation
+trulens==1.2.7
+trulens-eval==1.2.7
+
+# Web Scraping and Data Processing
+requests==2.32.3
+aiohttp==3.11.10
+lxml==5.3.0
+html2text==2024.2.26
+
+# Database and Storage
+sqlalchemy==2.0.36
+redis==5.2.1
+
+# Utilities
+numpy==1.26.4
+pandas==2.2.3
+tqdm==4.67.1
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+psutil==6.1.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+
+# CORS and Security
+fastapi-cors==0.0.6

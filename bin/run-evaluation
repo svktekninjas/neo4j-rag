@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd /Users/swaroop/neo4j
+
+echo "Running RAG Evaluation Suite"
+echo "==========================="
+
+# Activate virtual environment and run evaluation
+source venv/bin/activate
+python src/utils/evaluation.py

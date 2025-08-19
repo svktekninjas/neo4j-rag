@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Main startup script that orchestrates everything
+
+echo "======================================"
+echo "   RAG Portal - Complete Startup"
+echo "======================================"
+echo ""
+
+# Step 1: Start Neo4j (Local Installation)
+echo "Step 1: Starting Neo4j Database"
+echo "--------------------------------"
+/Users/swaroop/neo4j/bin/start-neo4j-local
+
+echo ""
+echo "Step 2: Starting API Services"
+echo "------------------------------"
+/Users/swaroop/neo4j/bin/start-services &
+
+sleep 3
+
+echo ""
+echo "Step 3: Opening Web Interface"
+echo "------------------------------"
+open /Users/swaroop/neo4j/web/index.html
+
+echo ""
+echo "======================================"
+echo "   RAG Portal is Ready!"
+echo "======================================"
+echo ""
+echo "Access Points:"
+echo "  Web UI: file:///Users/swaroop/neo4j/web/index.html"
+echo "  Query API: http://localhost:5001"
+echo "  KB API: http://localhost:5002"
+echo "  Neo4j Browser: http://localhost:7474"
+echo ""
+echo "To stop all services: /Users/swaroop/neo4j/bin/stop-services"
+echo ""
+
+# Keep the script running
+wait

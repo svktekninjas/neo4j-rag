@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd /Users/swaroop/neo4j
+
+echo "Starting RAG Portal Services"
+echo "============================"
+
+# Activate virtual environment and start services
+source venv/bin/activate
+python bin/start_services.py

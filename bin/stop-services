@@ -1,0 +1,22 @@
+#!/bin/bash
+
+echo "Stopping All Services"
+echo "===================="
+
+# Kill Python services
+echo "Stopping Python services..."
+pkill -f "python.*src/api/query_api.py"
+pkill -f "python.*src/api/kb_api.py"
+pkill -f "python.*bin/start_services.py"
+
+echo "✅ Python services stopped"
+
+# Optionally stop Neo4j
+read -p "Stop Neo4j database? (y/n): " stop_neo4j
+if [ "$stop_neo4j" = "y" ]; then
+    docker stop neo4j-local
+    echo "✅ Neo4j stopped"
+fi
+
+echo ""
+echo "All services stopped."
